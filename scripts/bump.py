@@ -34,7 +34,15 @@ def get(url, accept="application/vnd.github+json"):
 
 
 def latest(owner, repo):
+    """Newest vX.Y.Z release. Some projects mark another release as latest (data-YYYY-MM-DD
+    in us-restricted-parties), so fall back to the newest published v-tag release."""
     rel = json.loads(get(f"https://api.github.com/repos/{owner}/{repo}/releases/latest"))
+    if not re.match(r"v?\d", rel["tag_name"]):
+        rels = json.loads(get(f"https://api.github.com/repos/{owner}/{repo}/releases?per_page=50"))
+        tagged = [r for r in rels if re.match(r"v\d", r["tag_name"]) and not r["draft"] and not r["prerelease"]]
+        if not tagged:
+            raise LookupError(f"{owner}/{repo} has no vX.Y.Z release")
+        rel = max(tagged, key=lambda r: vkey(r["tag_name"].lstrip("v")))
     return rel["tag_name"], {a["name"]: a["browser_download_url"] for a in rel["assets"]}
 
 
@@ -143,6 +151,8 @@ def main():
             msg = update_formula(f, check) if f.suffix == ".rb" else update_manifest(f, check)
         except urllib.error.HTTPError as e:
             msg = f"{f.name}: GitHub API {e.code}, skipped"
+        except (LookupError, ValueError, TypeError) as e:
+            msg = f"{f.name}: {e}, skipped"
         print(msg)
         changed += msg.count(" -> ") and not msg.endswith(")")
     print(f"{changed} file(s) {'can be' if check else ''} updated".replace("  ", " "))

@@ -1,0 +1,51 @@
+name: test
+# Installs and tests formulae from this tap on macOS and Linux runners, and checks
+# that `cargo binstall` fetches the prebuilt binaries (not a source build) for the
+# Rust CLIs. Runs when a formula changes, and by hand with a list of formulae.
+on:
+  push:
+    branches: [main]
+    paths: ["Formula/**", ".github/workflows/test.yml"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      formulae:
+        description: "Formulae to install and test (space separated)"
+        default: "uas2cot sbom-attest us-restricted-parties tensorust"
+env:
+  FORMULAE: ${{ inputs.formulae || 'uas2cot sbom-attest us-restricted-parties tensorust' }}
+jobs:
+  brew:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Homebrew/actions/setup-homebrew@main
+      - name: Tap this checkout
+        run: brew tap | grep -qx mattbusel/tap || brew tap mattbusel/tap "$GITHUB_WORKSPACE"
+      - name: Install and test
+        run: |
+          for f in $FORMULAE; do
+            echo "::group::$f"
+            brew install "mattbusel/tap/$f"
+            brew test "mattbusel/tap/$f"
+            echo "::endgroup::"
+          done
+  binstall:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: cargo-bins/cargo-binstall@main
+      - name: cargo binstall (prebuilt only)
+        shell: bash
+        run: |
+          cargo binstall -y --disable-strategies quick-install,compile uas-cot sbom-attest
+          uas2cot --version
+          command -v mavlinkm-check
+          sbom-attest --version
