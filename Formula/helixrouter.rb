@@ -1,24 +1,24 @@
 class Helixrouter < Formula
   desc "Adaptive job router for Tokio with a live web dashboard"
   homepage "https://github.com/Mattbusel/HelixRouter-adaptive-async-compute-router-"
-  version "1.4.1"
+  version "1.4.2"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/Mattbusel/HelixRouter-adaptive-async-compute-router-/releases/download/v1.4.1/helixrouter-v1.4.1-aarch64-apple-darwin.tar.gz"
-      sha256 "b81d71a8475f1a9bc2cae263d6d4a2d50924947512a1ec67882a8d4ef64316b1"
+      url "https://github.com/Mattbusel/HelixRouter-adaptive-async-compute-router-/releases/download/v1.4.2/helixrouter-v1.4.2-aarch64-apple-darwin.tar.gz"
+      sha256 "23ba1321765ab0db6a057641e98f80685cc03684c81ca2db5f78678db9471e82"
     end
     on_intel do
-      url "https://github.com/Mattbusel/HelixRouter-adaptive-async-compute-router-/releases/download/v1.4.1/helixrouter-v1.4.1-x86_64-apple-darwin.tar.gz"
-      sha256 "e7056247f8be0e54603e28b9ae2ac88f0afd94ce33c48069f26b478e6adf652f"
+      url "https://github.com/Mattbusel/HelixRouter-adaptive-async-compute-router-/releases/download/v1.4.2/helixrouter-v1.4.2-x86_64-apple-darwin.tar.gz"
+      sha256 "8d1f94d71678924a2a75b92d49234cccc7fd22d6a8eb85eeab724c70ca0de256"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/Mattbusel/HelixRouter-adaptive-async-compute-router-/releases/download/v1.4.1/helixrouter-v1.4.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "e7b013b6bcf0a07f15c469c9ce418216526690bd3d9b18db67c3dae1ca187f46"
+      url "https://github.com/Mattbusel/HelixRouter-adaptive-async-compute-router-/releases/download/v1.4.2/helixrouter-v1.4.2-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "6ce4e256a734b8153f212fb446cba4d7298aa144b9793ef2d277aa35be9435d1"
     end
   end
 
