@@ -4,7 +4,7 @@ class KlvRegression < Formula
   url "https://github.com/Mattbusel/misb/releases/download/klv-regression-v0.5.2/klv-regression-linux-x64", using: :nounzip
   version "0.5.2"
   sha256 "bde647f86946e1b470c40759643a0c01281af33f3635bf904af48daf233f188e"
-  license { any_of: ["MIT", "Apache-2.0"] }
+  license any_of: ["MIT", "Apache-2.0"]
 
   depends_on :linux
   depends_on arch: :x86_64
