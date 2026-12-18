@@ -26,6 +26,14 @@ jobs:
       - uses: Homebrew/actions/setup-homebrew@main
       - name: Tap this checkout
         run: brew tap | grep -qx mattbusel/tap || brew tap mattbusel/tap "$GITHUB_WORKSPACE"
+      - name: Exercise Linux x64 release tools
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          for f in receiver-qa klv-regression chargeback retry-trace vj-loop confidence-diff; do
+            brew install "mattbusel/tap/$f"
+            brew test "mattbusel/tap/$f"
+          done
       - name: Install and test
         run: |
           for f in $FORMULAE; do
