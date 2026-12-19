@@ -1,24 +1,24 @@
 class Throng < Formula
   desc "Coding agents that only hand back changes your build and tests passed"
   homepage "https://github.com/Mattbusel/throng"
-  version "0.5.15"
+  version "0.5.20"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/Mattbusel/throng/releases/download/v0.5.15/throng-aarch64-apple-darwin.tar.gz"
-      sha256 "000b6653fcca857273446f63ab03bdee56020c38517d87932f4953098b350d0b"
+      url "https://github.com/Mattbusel/throng/releases/download/v0.5.20/throng-aarch64-apple-darwin.tar.gz"
+      sha256 "5c0236f839a0d1860a5bcd65170ca1d209e30e7b937446510678f13b20e4ae3f"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/Mattbusel/throng/releases/download/v0.5.15/throng-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "30cf9be135d729d201c870272c5feaaa322a1fa1163d9ca851bd11fe2cd9e4b9"
+      url "https://github.com/Mattbusel/throng/releases/download/v0.5.20/throng-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "49760e03c7af2337dc33501c04de1205dd113e1378194d31b13203f9c2d3ca09"
     end
     on_arm do
-      url "https://github.com/Mattbusel/throng/releases/download/v0.5.15/throng-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "576f650a1a9f8716665c6cc837a88ba497dc57b8f1b25a5a0732e724ffb68d66"
+      url "https://github.com/Mattbusel/throng/releases/download/v0.5.20/throng-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "d483eb4f53768d85ae6cd11255a2cbda1b4a4958dc7b8d446aedc598d1fc2524"
     end
   end
 

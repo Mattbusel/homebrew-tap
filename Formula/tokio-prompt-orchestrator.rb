@@ -1,24 +1,24 @@
 class TokioPromptOrchestrator < Formula
   desc "Queue, dedup and circuit breaker in front of LLM APIs (orchestrator server)"
   homepage "https://github.com/Mattbusel/tokio-prompt-orchestrator"
-  version "3.1.0"
+  version "3.1.2"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/Mattbusel/tokio-prompt-orchestrator/releases/download/v3.1.0/orchestrator-v3.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "c9fa1f9f507fcf60f048a7b8c35ca484e62cc04a628d40ef42972821d5cf441e"
+      url "https://github.com/Mattbusel/tokio-prompt-orchestrator/releases/download/v3.1.2/orchestrator-v3.1.2-aarch64-apple-darwin.tar.gz"
+      sha256 "2187577b0f32d027dafcdb94302df29c72c2cbd775d481669697592c4339d5b0"
     end
     on_intel do
-      url "https://github.com/Mattbusel/tokio-prompt-orchestrator/releases/download/v3.1.0/orchestrator-v3.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "274ab17d0e333fb488fe13ec9b5e3bb7e65f1459e4c2b82474bdf2c8c495d3de"
+      url "https://github.com/Mattbusel/tokio-prompt-orchestrator/releases/download/v3.1.2/orchestrator-v3.1.2-x86_64-apple-darwin.tar.gz"
+      sha256 "ab3996e92e9667bdcba3d8a9a6e6b6324f52fe2c7431da26e5f5bc9bd0d20868"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/Mattbusel/tokio-prompt-orchestrator/releases/download/v3.1.0/orchestrator-v3.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "805ee2871e3e18a07b2a1a55ccecd7857b85595e0af06c44b214e8dcbc595651"
+      url "https://github.com/Mattbusel/tokio-prompt-orchestrator/releases/download/v3.1.2/orchestrator-v3.1.2-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "9bc9410ab1e7e185c9fc54416c2ad9eee21b5bf65a5bc36a1c516c2bca626e8a"
     end
   end
 
